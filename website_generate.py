@@ -277,7 +277,7 @@ def parsePubs(segments):
 def generateIndexHTML(segments):
     preparePage(segments, "home")
     segments["body_1"] = parseNews(segments["_news"], short=True, limit=5)
-    segments["body_2"] = [
+    segments["body_2"] = loadHTML("./data/pets.html") + [
         '<section class="highlights-section" aria-labelledby="highlights-title">',
         '  <header class="section-heading">',
         '    <span class="section-index" aria-hidden="true">Featured /</span>',
