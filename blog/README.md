@@ -16,3 +16,9 @@ Blog 首次访问默认英文，EN / 中文按钮切换界面和正文，并记�
 `styles/blog.css` 控制 Blog 页面样式；`scripts/blog-language.js` 提供语言切换；`scripts/blog.js` 提供阅读进度、英文文字放大和中文长图放大。不依赖 JavaScript 也能浏览默认英文索引、阅读完整英文译文和打开中文原图。现有 `website_generate.py` 不会覆盖这两个 Blog 页面，主页导航来源 `data/template/template.html` 已加入 Blog。
 
 在仓库根目录运行 `python3 -m http.server 8765`，访问 `http://127.0.0.1:8765/blog.html` 预览。
+
+## 访问统计
+
+全站使用现有的 Google Analytics 4 数据流 `Personal Website - GA4`（衡量 ID：`G-CJT7D0G8Z1`）。普通页面的统计代码来自 `data/template/template.html`；Blog 首页和文章页在 `<head>` 中使用相同的 Google tag。复制文章时保留这段代码，不要再额外添加一次统计脚本或手动上报 `page_view`。
+
+在 [Google Analytics](https://analytics.google.com/analytics/web/#/a162763877p365259832/reports/intelligenthome) 中选择 `Personal Website - GA4`，打开「报告 → 互动 → 网页和屏幕」（Reports → Engagement → Pages and screens）。使用网页路径查看每篇文章，筛选 `/blog/` 查看文章，或 `/blog.html` 查看 Blog 首页；「浏览次数」（Views）是访问次数，「活跃用户」（Active users）用于估算读者人数。标准报告需要等待数据处理，也可以先用「实时」（Realtime）报告验证访问是否收到。代码需发布到 GitHub Pages 后才会开始记录 Blog 的线上访问。
