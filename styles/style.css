@@ -1138,6 +1138,19 @@ body:not(.page-home) .hero-orbit-two {
   font-size: 13px;
 }
 
+@media (min-width: 768px) and (max-width: 991px) {
+  .navbar-default .navbar-nav > li > a {
+    padding-right: 9px;
+    padding-left: 9px;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+
+  .brand-name {
+    font-size: 16px;
+  }
+}
+
 @media (max-width: 991px) {
   .pets-section {
     gap: 26px;

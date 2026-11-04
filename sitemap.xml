@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
   <loc>https://jianghanxiao.github.io/</loc>
@@ -29,6 +30,14 @@
   <loc>https://jianghanxiao.github.io/contact.html</loc>
   <lastmod>2020-04-10T17:43:00+00:00</lastmod>
   <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://jianghanxiao.github.io/blog.html</loc>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://jianghanxiao.github.io/blog/when-happiness-is-no-longer-scarce.html</loc>
+  <priority>0.70</priority>
 </url>
 
 
