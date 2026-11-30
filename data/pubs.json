@@ -1,5 +1,24 @@
 [
     {
+        "name": "Pixel Code Policy: Discovering Simple Visuomotor Programs from Demonstrations",
+        "image": "files/pixel-code-policy-poster.jpg",
+        "video": "files/pixel-code-policy-loop.mp4",
+        "authors": [
+            "Hanxiao Jiang*",
+            "Chenhao Hong*",
+            "Qinxi Yu",
+            "Yuwen Gong",
+            "Shenlong Wang",
+            "Yunzhu Li"
+        ],
+        "conference": "",
+        "special": "",
+        "description": "",
+        "paper": "https://jianghanxiao.github.io/pixel-code-policy/assets/files/pixel_code_policy.pdf",
+        "project": "https://jianghanxiao.github.io/pixel-code-policy/index.html",
+        "code": ""
+    },
+    {
         "name": "Boba: Batched Simulation for Physics-Based Gaussian Digital Twins",
         "image": "files/boba-poster.jpg",
         "video": "files/boba-loop.mp4",

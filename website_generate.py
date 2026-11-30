@@ -228,18 +228,19 @@ def parsePubs(segments):
                 )
         content.append(f'<p class="publication-authors">{", ".join(authors)}</p>')
 
-        conference_name = escape(pub["conference"])
-        conference_url = escape(segments["conference"][pub["conference"]], quote=True)
-        content.append('<div class="publication-meta">')
-        content.append(
-            f'<a class="publication-venue" href="{conference_url}" target="_blank" '
-            f'rel="noopener noreferrer">{conference_name}</a>'
-        )
-        if pub["special"] == "oral":
-            content.append('<span class="publication-highlight">Oral Presentation</span>')
-        elif pub["special"] == "spotlight":
-            content.append('<span class="publication-highlight">Spotlight</span>')
-        content.append("</div>")
+        if pub["conference"]:
+            conference_name = escape(pub["conference"])
+            conference_url = escape(segments["conference"][pub["conference"]], quote=True)
+            content.append('<div class="publication-meta">')
+            content.append(
+                f'<a class="publication-venue" href="{conference_url}" target="_blank" '
+                f'rel="noopener noreferrer">{conference_name}</a>'
+            )
+            if pub["special"] == "oral":
+                content.append('<span class="publication-highlight">Oral Presentation</span>')
+            elif pub["special"] == "spotlight":
+                content.append('<span class="publication-highlight">Spotlight</span>')
+            content.append("</div>")
 
         publication_links = []
         for label, field in (("Paper", "paper"), ("Project", "project"), ("Code", "code")):
