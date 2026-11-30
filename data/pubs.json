@@ -67,6 +67,29 @@
         "extra": ""
     },
     {
+        "name": "MorphTwin: Enriching Deformable Material Responses from Videos for Morphable and Interactive Physical Twins",
+        "image": "files/morphtwin.gif",
+        "authors": [
+            "Haoqin Hong*",
+            "Ding Fan*",
+            "Fubin Dou*",
+            "Tianyu Huang",
+            "Yuzhuo Chen",
+            "Zhemeng Zhang",
+            "Hanxiao Jiang",
+            "Congcong Zhu",
+            "Gerhard Petrus Hancke",
+            "Jingrun Chen",
+            "Rynson W.H. Lau"
+        ],
+        "conference": "",
+        "special": "",
+        "description": "",
+        "paper": "https://arxiv.org/abs/2611.25963",
+        "project": "",
+        "code": ""
+    },
+    {
         "name": "Real-to-Sim Robot Policy Evaluation with Gaussian Splatting Simulation of Soft-Body Interactions",
         "image": "files/phystwin-eval.gif",
         "authors": [
