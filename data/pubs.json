@@ -14,9 +14,10 @@
         "conference": "",
         "special": "",
         "description": "",
-        "paper": "https://jianghanxiao.github.io/pixel-code-policy/assets/files/pixel_code_policy.pdf",
+        "paper": "https://arxiv.org/abs/2611.40331",
         "project": "https://jianghanxiao.github.io/pixel-code-policy/index.html",
-        "code": ""
+        "code": "",
+        "extra": "<b><i style=\"color: red\">One of my most counterintuitive yet simple projects — hope you enjoy it!</i></b>"
     },
     {
         "name": "Boba: Batched Simulation for Physics-Based Gaussian Digital Twins",
