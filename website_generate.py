@@ -75,7 +75,7 @@ def preparePage(segments, page_name):
     segments["body_2"] = []
 
 
-NEWS_ITEM_PATTERN = re.compile(r"^\s*<li>(.*?)</li>\s*$")
+NEWS_ITEM_PATTERN = re.compile(r'^\s*<li(?: data-announcement="([^"]+)")?>(.*?)</li>\s*$')
 NEWS_DATE_PATTERN = re.compile(r"^\[(\d{4})\.(\d{2})\]\s*(.*)$")
 PRO_BONO_PATTERN = re.compile(
     r'^<b><span[^>]*>PRO BONO:</span></b>\s*',
@@ -98,7 +98,7 @@ MONTH_LABELS = {
 
 
 def parseNewsItems(news):
-    community = []
+    notes = []
     dated = []
     passthrough = []
 
@@ -109,15 +109,20 @@ def parseNewsItems(news):
                 passthrough.append(line)
             continue
 
-        content = item_match.group(1).strip()
+        announcement, content = item_match.groups()
+        content = content.strip()
+        if announcement:
+            notes.append((announcement, content))
+            continue
+
         date_match = NEWS_DATE_PATTERN.match(content)
         if date_match:
             year, month, body = date_match.groups()
             dated.append((year, month, body))
         else:
-            community.append(PRO_BONO_PATTERN.sub("", content, count=1))
+            notes.append((None, PRO_BONO_PATTERN.sub("", content, count=1)))
 
-    return community, dated, passthrough
+    return notes, dated, passthrough
 
 
 def renderNewsItem(year, month, body, include_year=True):
@@ -137,17 +142,19 @@ def renderNewsItem(year, month, body, include_year=True):
     ]
 
 
-def renderCommunityNote(content):
+def renderNewsNote(announcement, content):
+    classes = "community-note news-announcement" if announcement else "community-note"
+    label = escape(announcement or "Community")
     return [
-        '<aside class="community-note">',
-        '  <div class="community-note__meta"><span></span>Community</div>',
+        f'<aside class="{classes}">',
+        f'  <div class="community-note__meta"><span></span>{label}</div>',
         f'  <div class="community-note__copy">{content}</div>',
         "</aside>",
     ]
 
 
 def parseNews(news, short=True, limit=5):
-    community, dated, passthrough = parseNewsItems(news)
+    notes, dated, passthrough = parseNewsItems(news)
     lines = [
         '<section class="news-block" aria-labelledby="news-title">',
         '  <header class="section-heading news-heading">',
@@ -156,8 +163,8 @@ def parseNews(news, short=True, limit=5):
         "  </header>",
     ]
 
-    for content in community:
-        lines += renderCommunityNote(content)
+    for announcement, content in notes:
+        lines += renderNewsNote(announcement, content)
 
     if short:
         lines += ['  <ol class="news-list news-list--preview">']

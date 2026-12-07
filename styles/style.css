@@ -878,6 +878,28 @@ body:not(.page-home) .hero-orbit-two {
   line-height: 1.55;
 }
 
+.news-announcement {
+  background: #fff2ed;
+  border-color: #ead6cf;
+  border-left-color: var(--brand);
+}
+
+.news-announcement .community-note__meta,
+.news-announcement a {
+  color: var(--brand);
+}
+
+.news-announcement .community-note__meta span {
+  background: var(--brand);
+  box-shadow: 0 0 0 4px rgba(140, 21, 21, 0.09);
+}
+
+.news-announcement a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  white-space: nowrap;
+}
+
 .news-list {
   margin: 0;
   padding: 0;
