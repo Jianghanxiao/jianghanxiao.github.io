@@ -25,6 +25,12 @@
     }
   };
 
+  // Text-based Chinese essays use the same text zoom as English.
+  if (content.querySelector('.post-prose[data-language="zh"]')) {
+    readerCopy.zh.tip = '按自己的节奏往下读。可以使用阅读工具放大字号。';
+    readerCopy.zh.enlarged = '已放大文字。点击「适合屏幕」可恢复。';
+  }
+
   function updateReaderCopy() {
     var language = document.documentElement.getAttribute('data-blog-language') === 'zh' ? 'zh' : 'en';
     var copy = readerCopy[language];
