@@ -276,3 +276,47 @@ html[data-blog-language="en"] .post-heading h1 { line-height: 1.35; letter-spaci
   .reader-viewport.is-enlarged .reader-images { width: 100%; }
   .reader-images img { break-inside: avoid; }
 }
+
+
+/* Quiet editorial index: one title per article, illustrated covers without text. */
+.page-blog-index .journal-intro { padding-bottom: 42px; }
+.page-blog-index .journal-entry {
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 23px;
+  border-radius: 8px;
+  box-shadow: 0 3px 13px rgba(70, 62, 53, .025);
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.page-blog-index .journal-entry + .journal-entry { margin-top: 16px; }
+.page-blog-index .journal-entry:hover { border-color: #d0bda4; box-shadow: 0 5px 18px rgba(70, 62, 53, .055); }
+.page-blog-index .entry-art { width: 100%; height: auto; aspect-ratio: 5 / 4; align-self: center; border: 1px solid #e1d4c2; border-radius: 6px; box-shadow: none; }
+.page-blog-index .entry-art-research { background: #eee8d9; }
+.page-blog-index .entry-art-life { background: #eee3d1; }
+.page-blog-index .entry-art svg { display: block; width: 100%; height: 100%; }
+.page-blog-index .entry-copy { padding: 0; }
+.page-blog-index .entry-meta { margin-bottom: 9px; }
+.page-blog-index .entry-copy h3 { margin: 0 0 8px; font-size: 24px; line-height: 1.5; font-weight: 600; }
+.page-blog-index .entry-copy > p { margin: 0 0 12px; font-size: 13px; line-height: 1.8; }
+.page-blog-index .entry-read { margin-top: 0; gap: 10px; }
+.page-blog-index .entry-read:hover { text-decoration: none; }
+.post-prose strong { font-weight: 700; color: #40372e; }
+.post-prose blockquote strong { font-weight: 600; }
+@media (max-width: 1000px) {
+  .page-blog-index .journal-entry { grid-template-columns: 118px minmax(0, 1fr); gap: 20px; padding: 20px; }
+}
+@media (max-width: 767px) {
+  .page-blog-index .journal-intro { padding-bottom: 25px; }
+  .page-blog-index .journal-illustration { width: 176px; margin-top: -8px; }
+  .page-blog-index .journal-entry { grid-template-columns: 80px minmax(0, 1fr); gap: 14px; padding: 16px; align-items: start; }
+  .page-blog-index .entry-art { margin-top: 3px; align-self: start; }
+  .page-blog-index .entry-copy h3 { font-size: 21px; line-height: 1.4; }
+  .page-blog-index .entry-copy > p { font-size: 12px; line-height: 1.7; }
+  .page-blog-index .entry-meta { gap: 5px; font-size: 9px; }
+  .page-blog-index .entry-read { font-size: 11px; }
+}
+@media (max-width: 360px) {
+  .page-blog-index .journal-entry { grid-template-columns: 60px minmax(0, 1fr); gap: 10px; padding: 13px; }
+  .page-blog-index .entry-copy h3 { font-size: 19px; }
+}
