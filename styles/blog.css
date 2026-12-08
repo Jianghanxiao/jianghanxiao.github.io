@@ -6,7 +6,11 @@
   --ink: #463e35;
   --ink-soft: #796f63;
   --line: #e3dbcf;
-  --brand: #a4684e;
+  --brand: #85473e;
+  --editorial-heading: var(--brand);
+  --editorial-hover: #63332d;
+  --editorial-quote-bg: #f1e5dd;
+  --editorial-quote-line: #b98478;
   --teal: #69775e;
   --serif: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
   --sans: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -301,8 +305,8 @@ html[data-blog-language="en"] .post-heading h1 { line-height: 1.35; letter-spaci
 .page-blog-index .entry-copy > p { margin: 0 0 12px; font-size: 13px; line-height: 1.8; }
 .page-blog-index .entry-read { margin-top: 0; gap: 10px; }
 .page-blog-index .entry-read:hover { text-decoration: none; }
-.post-prose strong { font-weight: 700; color: #40372e; }
-.post-prose blockquote strong { font-weight: 600; }
+.post-prose strong { font-weight: 700; color: var(--editorial-heading); }
+.post-prose blockquote strong { font-weight: inherit; color: inherit; }
 @media (max-width: 1000px) {
   .page-blog-index .journal-entry { grid-template-columns: 118px minmax(0, 1fr); gap: 20px; padding: 20px; }
 }
@@ -320,3 +324,34 @@ html[data-blog-language="en"] .post-heading h1 { line-height: 1.35; letter-spaci
   .page-blog-index .journal-entry { grid-template-columns: 60px minmax(0, 1fr); gap: 10px; padding: 13px; }
   .page-blog-index .entry-copy h3 { font-size: 19px; }
 }
+
+
+/* Shared editorial palette for the index and every essay, in both languages. */
+.page-blog .journal-intro h1,
+.page-blog .journal-aside h2,
+.page-blog .entries-heading h2,
+.page-blog .entry-copy h3,
+.page-blog .entry-copy h3 a,
+.page-blog .post-heading h1,
+.page-blog .post-prose h2,
+.page-blog .post-prose h3 {
+  color: var(--editorial-heading);
+}
+.page-blog .entry-copy h3 a:hover,
+.page-blog .entry-copy h3 a:focus-visible,
+.page-blog .entry-read:hover,
+.page-blog .journal-jump:hover {
+  color: var(--editorial-hover);
+}
+.page-blog .post-prose h2,
+.page-blog .post-prose h3 { font-weight: 600; }
+.page-blog .post-prose blockquote {
+  color: var(--editorial-heading);
+  background: var(--editorial-quote-bg);
+  border-left: 3px solid var(--editorial-quote-line);
+  font-weight: 600;
+}
+.page-blog .personal-note strong { color: var(--editorial-heading); font-weight: 600; }
+.page-blog .entry-read { border-bottom-color: var(--editorial-quote-line); }
+.page-blog .post-heading h1 { overflow-wrap: break-word; }
+.page-blog .post-prose ::selection { color: #fffaf4; background: var(--editorial-heading); }
