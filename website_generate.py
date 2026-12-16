@@ -291,11 +291,10 @@ def generateIndexHTML(segments):
         '    <span class="section-index" aria-hidden="true">Featured /</span>',
         '    <h2 id="highlights-title">Recent Highlights</h2>',
         '  </header>',
-        '  <p>Recent highlights from our ongoing development of the PhysTwin framework.</p>',
-        '  <video class="highlights-video" poster="files/phystwin-highlights-poster.jpg" '
-        'aria-label="Boba, PhysTwin, and Real-to-Sim research highlights" '
-        'autoplay muted loop playsinline controls preload="none">',
-        '    <source src="files/phystwin-highlights.mp4" type="video/mp4" />',
+        '  <video class="highlights-video" poster="files/research-highlights-poster.jpg" '
+        'aria-label="Pixel Code Policy and physical digital twin research highlights" '
+        'autoplay muted loop playsinline preload="auto">',
+        '    <source src="files/research-highlights.mp4" type="video/mp4" />',
         '  </video>',
         '</section>',
     ] + parsePubs(segments)
