@@ -1495,7 +1495,7 @@ body:not(.page-home) .hero-orbit-two {
   height: 74px;
   padding: 8px;
   object-fit: contain;
-  background: white;
+  background: transparent;
   border: 1px solid var(--line);
   border-radius: 16px;
 }
