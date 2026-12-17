@@ -1977,6 +1977,6 @@ body:not(.page-home) .hero-orbit-two {
 
 /* Talk titles in news */
 .talk-title {
-  color: var(--teal);
+  color: #24476b;
   font-weight: 600;
 }
