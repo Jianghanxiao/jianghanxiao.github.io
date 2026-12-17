@@ -1974,3 +1974,9 @@ body:not(.page-home) .hero-orbit-two {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Talk titles in news */
+.talk-title {
+  color: var(--teal);
+  font-weight: 600;
+}
