@@ -74,9 +74,48 @@
     });
   }
 
+  function addMediaLightbox() {
+    var triggers = document.querySelectorAll('.news-media[data-video]');
+    if (!triggers.length || typeof HTMLDialogElement === 'undefined') {
+      return;
+    }
+
+    var dialog = document.createElement('dialog');
+    dialog.className = 'media-lightbox';
+    dialog.innerHTML = '<video autoplay muted loop playsinline controls></video>' +
+      '<button type="button" class="media-lightbox-close" aria-label="Close">&times;</button>';
+    document.body.appendChild(dialog);
+    var video = dialog.querySelector('video');
+
+    function close() {
+      dialog.close();
+    }
+
+    dialog.querySelector('.media-lightbox-close').addEventListener('click', close);
+    dialog.addEventListener('click', function(event) {
+      if (event.target === dialog) {
+        close();
+      }
+    });
+    dialog.addEventListener('close', function() {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    });
+
+    Array.prototype.forEach.call(triggers, function(trigger) {
+      trigger.addEventListener('click', function() {
+        video.src = trigger.getAttribute('data-video');
+        dialog.showModal();
+        video.play().catch(function() {});
+      });
+    });
+  }
+
   function initializeSite() {
     markCurrentNavigation();
     addNavigationFallback();
+    addMediaLightbox();
   }
 
   if (document.readyState === 'loading') {
